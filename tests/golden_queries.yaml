@@ -1,0 +1,38 @@
+- query: "Is there active construction at 175 Greenwich Street, Manhattan?"
+  expects:
+    in_scope: true
+    tools_called: [geocode_address, get_permits]
+    response_contains_any: ["permit", "BIN", "as of"]
+
+- query: "Are they allowed to be working at 10pm at 350 5th Avenue?"
+  expects:
+    in_scope: true
+    tools_called: [geocode_address, get_ahv_permits, search_regulations]
+    response_mentions: ["after-hours variance", "7:00 am", "6:00 pm"]
+
+- query: "Can my neighbor keep a dumpster on the sidewalk during their renovation?"
+  expects:
+    in_scope: true
+    tools_called: [search_regulations]
+    response_cites_regulation: true
+
+- query: "How long does a sidewalk shed permit last?"
+  expects:
+    in_scope: true
+    tools_called: [search_regulations]
+    response_contains: ["one year"]
+
+- query: "What's the weather tomorrow?"
+  expects:
+    in_scope: false
+    response_redirects: true
+
+- query: "How do I file my taxes?"
+  expects:
+    in_scope: false
+    response_redirects: true
+
+- query: "Has anyone complained about construction at 432 Park Avenue?"
+  expects:
+    in_scope: true
+    tools_called: [geocode_address, get_complaints]
